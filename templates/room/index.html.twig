@@ -2,22 +2,22 @@
 {% block title %}Rooms{% endblock %}
 {% block body %}
 <section class="hero-panel mb-5">
-    <div class="hero-copy"><span class="eyebrow">SPACE FOR YOUR NEXT IDEA</span><h1>Find the room<br>that gets things <em>moving.</em></h1><p>Browse welcoming spaces, check availability, and send a booking request in just a few steps.</p><a class="btn btn-accent btn-lg" href="#room-list">Explore spaces <span aria-hidden="true">↓</span></a></div>
+    <div class="hero-copy"><span class="eyebrow">SPACE FOR YOUR NEXT IDEA</span><h1>Find the room<br>that gets things <em>moving.</em></h1><p>Browse welcoming spaces, check availability, and send a booking request in just a few steps.</p><a class="btn btn-accent btn-lg" href="#room-list">Explore spaces <span aria-hidden="true">&darr;</span></a></div>
     <div class="hero-art" aria-hidden="true"><div class="sun-disc"></div><div class="art-building"><div class="art-window"></div><div class="art-window"></div><div class="art-window"></div><div class="art-window"></div></div><div class="art-plant"><i></i><i></i><i></i><b></b></div></div>
     <div class="hero-note"><span class="note-dot"></span> A better place to get together</div>
 </section>
 <section id="room-list" class="section-block">
     <div class="section-heading"><div><span class="eyebrow">THE SPACE DIRECTORY</span><h2>Rooms made for focus</h2><p>Choose a space that fits your team, your plans, and your day.</p></div>
-        {% if is_granted('ROLE_EMPLOYEE') %}<a class="btn btn-outline-dark" href="{{ path('room_new') }}">＋ Add a room</a>{% endif %}
+        {% if is_granted('ROLE_EMPLOYEE') %}<a class="btn btn-outline-dark" href="{{ path('room_new') }}">+ Add a room</a>{% endif %}
     </div>
     <form class="filter-panel row g-2 align-items-end mb-4" method="get" action="{{ path('app_rooms') }}">
-        <div class="col-md-6"><label class="form-label" for="room-search">Search rooms</label><input id="room-search" class="form-control" type="search" name="q" value="{{ query }}" placeholder="Try “studio” or “conference”"></div>
+        <div class="col-md-6"><label class="form-label" for="room-search">Search rooms</label><input id="room-search" class="form-control" type="search" name="q" value="{{ query }}" placeholder="Try \"studio\" or \"conference\""></div>
         <div class="col-md-4"><label class="form-label" for="room-type">Room type</label><select class="form-select" id="room-type" name="type"><option value="">All types</option>{% for type in types %}<option value="{{ type }}" {{ selectedType == type ? 'selected' }}>{{ type }}</option>{% endfor %}</select></div>
         <div class="col-md-2 d-grid"><button class="btn btn-dark" type="submit">Find a room</button></div>
     </form>
-    {% if rooms is empty %}<div class="empty-state"><span class="empty-icon">⌕</span><h3>No rooms found</h3><p>Try a different search or clear your filters.</p><a href="{{ path('app_rooms') }}">Clear filters</a></div>{% else %}
+    {% if rooms is empty %}<div class="empty-state"><span class="empty-icon">&#8709;</span><h3>No rooms found</h3><p>Try a different search or clear your filters.</p><a href="{{ path('app_rooms') }}">Clear filters</a></div>{% else %}
     <div class="row g-4">{% for room in rooms %}
-        <div class="col-md-6 col-xl-4"><article class="room-card h-100"><a href="{{ path('room_show', {id: room.id}) }}" class="room-visual visual-{{ loop.index0 % 4 }}" aria-label="View {{ room.name }}"><span class="visual-label">{{ room.type }}</span><div class="room-shape"><span></span><span></span><span></span></div><div class="room-floor"></div></a><div class="room-card-body"><div class="d-flex justify-content-between align-items-start gap-3"><div><h3><a href="{{ path('room_show', {id: room.id}) }}">{{ room.name }}</a></h3><p class="room-meta">{{ room.type }} <span>·</span> Up to {{ room.capacity }} people</p></div><span class="capacity-icon" title="Capacity">{{ room.capacity }}</span></div>{% if room.description %}<p class="room-description">{{ room.description|length > 100 ? room.description|slice(0, 100) ~ '…' : room.description }}</p>{% endif %}<a class="text-link" href="{{ path('room_show', {id: room.id}) }}">View room <span aria-hidden="true">→</span></a></div></article></div>
+        <div class="col-md-6 col-xl-4"><article class="room-card h-100"><a href="{{ path('room_show', {id: room.id}) }}" class="room-visual" aria-label="View {{ room.name }}">{% include 'room/_image.html.twig' with {room: room, imageClass: 'room-photo'} %}<span class="visual-label">{{ room.type }}</span></a><div class="room-card-body"><div class="d-flex justify-content-between align-items-start gap-3"><div><h3><a href="{{ path('room_show', {id: room.id}) }}">{{ room.name }}</a></h3><p class="room-meta">{{ room.type }} <span>&middot;</span> Up to {{ room.capacity }} people</p></div><span class="capacity-icon" title="Capacity">{{ room.capacity }}</span></div>{% if room.description %}<p class="room-description">{{ room.description|length > 100 ? room.description|slice(0, 100) ~ '...' : room.description }}</p>{% endif %}{% if room.equipment %}<p class="room-equipment"><strong>Equipment:</strong> {{ room.equipment }}</p>{% endif %}<a class="text-link" href="{{ path('room_show', {id: room.id}) }}">View room <span aria-hidden="true">&rarr;</span></a></div></article></div>
     {% endfor %}</div>{% endif %}
 </section>
 {% endblock %}

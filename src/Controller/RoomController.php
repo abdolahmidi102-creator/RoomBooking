@@ -61,14 +61,14 @@ final class RoomController extends AbstractController
         $data = $request->request->all(); $errors = [];
         if ($request->isMethod('POST')) {
             if (!$this->isCsrfTokenValid('room-form', (string) ($data['_token'] ?? ''))) $errors[] = 'Your form expired. Please try again.';
-            $room->setName((string) ($data['name'] ?? ''))->setType((string) ($data['type'] ?? ''))->setCapacity((int) ($data['capacity'] ?? 0))->setDescription((string) ($data['description'] ?? ''));
+            $room->setName((string) ($data['name'] ?? ''))->setType((string) ($data['type'] ?? ''))->setCapacity((int) ($data['capacity'] ?? 0))->setDescription((string) ($data['description'] ?? ''))->setEquipment((string) ($data['equipment'] ?? ''));
             foreach ($validator->validate($room) as $violation) $errors[] = $violation->getMessage();
             if (!$errors) {
                 $em->persist($room); $em->flush(); $this->addFlash('success', 'Room saved.');
                 return $this->redirectToRoute('room_show', ['id' => $room->getId()]);
             }
         } else {
-            $data = ['name' => $room->getName(), 'type' => $room->getType(), 'capacity' => $room->getCapacity(), 'description' => $room->getDescription()];
+            $data = ['name' => $room->getName(), 'type' => $room->getType(), 'capacity' => $room->getCapacity(), 'description' => $room->getDescription(), 'equipment' => $room->getEquipment()];
         }
         return $this->render('room/form.html.twig', ['room' => $room, 'title' => $title, 'route' => $route, 'routeParams' => $routeParams, 'errors' => array_unique($errors), 'data' => $data]);
     }

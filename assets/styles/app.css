@@ -3,3 +3,15 @@
 @media(max-width:991px){.hero-panel{min-height:370px}.hero-art{right:-8%;opacity:.62}.hero-copy{max-width:480px}.navbar-nav{padding-top:6px}.nav-user{padding:.5rem 0}.auth-aside{padding:38px}.auth-content{padding:34px}}
 @media(max-width:767px){.app-main{padding-top:20px;padding-bottom:55px}.hero-panel{min-height:475px;padding:36px 25px 210px;align-items:flex-start}.hero-art{right:2%;width:60%;height:48%;min-width:220px;opacity:.95}.hero-note{top:auto;bottom:46%;right:7%;font-size:.68rem}.sun-disc{width:140px;height:140px}.art-building{height:75%}.art-plant{transform:scale(.75);transform-origin:bottom left}.section-heading{align-items:flex-start;flex-direction:column}.room-visual{height:185px}.detail-visual{height:290px}.room-detail{gap:18px!important}.page-heading h1,.dashboard-heading h1{font-size:2.55rem}.dashboard-heading{align-items:flex-start;flex-direction:column}.kpi-card{min-height:120px;padding:13px}.kpi-card strong{font-size:1.7rem}.form-card,.panel-card{padding:20px}.auth-layout{grid-template-columns:1fr;min-height:0}.auth-aside{min-height:240px;padding:28px}.auth-aside h1{font-size:2.5rem;margin:15px 0}.auth-aside p{max-width:290px;font-size:.88rem}.auth-aside-art{left:53%;height:47%;opacity:.8}.auth-content{padding:35px 25px 40px}.calendar-event{padding:13px;gap:12px}.event-type{display:none}.table-card{padding:0 10px}.form-actions{justify-content:stretch}.form-actions>*{flex:1}.account-role{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Room catalogue photography and small interaction refinements. */
+.room-visual{position:relative;display:block;height:220px;overflow:hidden;border-radius:12px 12px 0 0;background:#e8eee6;text-decoration:none}
+.room-photo{display:block;width:100%;height:100%;aspect-ratio:45/28;object-fit:cover;transition:transform .3s ease}
+.room-card{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#fff;transition:transform .2s ease,box-shadow .2s ease}
+.room-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(21,45,65,.09)}
+.room-card:hover .room-photo{transform:scale(1.025)}
+.room-equipment{margin:.6rem 0;color:#687571;font-size:.82rem;line-height:1.5}
+.btn,.form-control,.form-select,.calendar-event,.panel-card{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.btn:focus-visible,.form-control:focus-visible,.form-select:focus-visible,a:focus-visible{outline:3px solid rgba(88,126,91,.35);outline-offset:2px}
+@media(max-width:767px){.room-visual{height:195px}.detail-visual{height:290px}}
+@media(prefers-reduced-motion:reduce){.room-photo,.room-card,.btn,.form-control,.form-select,.calendar-event,.panel-card{transition:none!important}.room-card:hover{transform:none}}

@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: RoomRepository::class)]
 class Room
@@ -30,6 +31,10 @@ class Room
     #[Assert\Length(max: 2000)]
     private ?string $description = null;
 
+    #[ORM\Column(type: 'text', nullable: true)]
+    #[Assert\Length(max: 1000)]
+    private ?string $equipment = null;
+
     /** @var Collection<int, Reservation> */
     #[ORM\OneToMany(mappedBy: 'room', targetEntity: Reservation::class)]
     private Collection $reservations;
@@ -44,6 +49,17 @@ class Room
     public function setCapacity(int $capacity): static { $this->capacity = $capacity; return $this; }
     public function getDescription(): ?string { return $this->description; }
     public function setDescription(?string $description): static { $this->description = trim((string) $description) ?: null; return $this; }
+    public function getEquipment(): ?string { return $this->equipment; }
+    public function setEquipment(?string $equipment): static { $this->equipment = trim((string) $equipment) ?: null; return $this; }
+
+    #[Assert\Callback]
+    public function validateConferenceCapacity(ExecutionContextInterface $context): void
+    {
+        if (strtolower($this->type) === 'conference room' && ($this->capacity < 4 || $this->capacity > 200)) {
+            $context->buildViolation('Conference room capacity must be between 4 and 200 people.')
+                ->atPath('capacity')->addViolation();
+        }
+    }
     /** @return Collection<int, Reservation> */
     public function getReservations(): Collection { return $this->reservations; }
 }

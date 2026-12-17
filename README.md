@@ -11,7 +11,8 @@ RoomBooking is a Symfony 7.4 application for browsing shared spaces, requesting 
 - Personal reservation history, status badges, and a monthly calendar.
 - Admin dashboard with room and booking counts, employee decisions, popular rooms, and estimated current-month occupancy.
 - Admin account and reservation management, including corrections to booking decisions.
-- Email notification attempts after a request is approved or rejected. Configure `MAILER_DSN` to deliver email; the default transport safely discards messages.
+- Email notifications for submitted, approved, and rejected requests. Configure `MAILER_DSN` and `MAILER_FROM` to deliver mail; the default transport safely discards messages and the interface reports that delivery was unavailable.
+- Room categories include classroom, conference room, computer lab, meeting room, coworking space, gaming room, and private gym. Rooms remain individual records with their own capacities, descriptions, and equipment.
 - Doctrine migration plus explicit commands to create the first admin account or local demo data.
 
 ## Requirements
@@ -49,7 +50,7 @@ After signing in as an administrator, create employee and user accounts under **
 
 ## Demo data
 
-For a local demonstration, load three sample accounts, three rooms, and example bookings:
+For a local demonstration, load three sample accounts, a variety of room categories, and example bookings:
 
 ```sh
 php bin/console app:load-demo-data
@@ -59,7 +60,14 @@ The command asks for one shared demo password and prints the sample email addres
 
 ## Mail configuration
 
-Set `MAILER_DSN` in `.env.local` to a development mailbox transport, for example a Mailpit or SMTP DSN. With `null://null`, decisions are recorded normally and email is discarded.
+Set these values in the ignored `.env.local`; do not commit SMTP credentials:
+
+```dotenv
+MAILER_DSN=smtp://USERNAME:PASSWORD@SMTP_HOST:587
+MAILER_FROM="RoomBooking <verified-sender@example.com>"
+```
+
+Use the SMTP settings provided by your mail provider. URL-encode reserved characters in credentials. For local testing, use a development mailbox such as Mailpit and its SMTP DSN. The committed defaults use `null://null` and `no-reply@example.test`, which do not deliver messages. The app saves reservation actions regardless and shows a warning if an email could not be sent. Once SMTP is configured, submit a request and verify the pending confirmation in the registered address inbox; approve and reject requests to verify both decision notifications.
 
 ## Role summary
 

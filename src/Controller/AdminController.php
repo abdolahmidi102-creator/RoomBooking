@@ -121,7 +121,9 @@ final class AdminController extends AbstractController
                 $reservation->setStatus($status)->setProcessedBy($this->getUser()); $em->flush(); $connection->commit();
             } catch (\Throwable $exception) { if ($connection->isTransactionActive()) $connection->rollBack(); throw $exception; }
         } else { $reservation->setStatus($status)->setProcessedBy($status === Reservation::PENDING ? null : $this->getUser()); $em->flush(); }
-        if ($status !== $previousStatus) $notifier->decision($reservation);
+        if ($status !== $previousStatus && in_array($status, [Reservation::APPROVED, Reservation::REJECTED], true) && !$notifier->decision($reservation)) {
+            $this->addFlash('warning', 'The status was saved, but its email could not be sent. Check the MAILER_DSN setting.');
+        }
         $this->addFlash('success', 'Reservation updated.'); return $this->redirectToRoute('admin_reservations');
     }
 

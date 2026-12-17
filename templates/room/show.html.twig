@@ -3,11 +3,12 @@
 {% block body %}
 <div class="breadcrumbs"><a href="{{ path('app_rooms') }}">Rooms</a><span>/</span><span>{{ room.name }}</span></div>
 <div class="row g-5 room-detail">
-    <div class="col-lg-7"><div class="room-visual detail-visual visual-2"><span class="visual-label">{{ room.type }}</span><div class="room-shape"><span></span><span></span><span></span></div><div class="room-floor"></div></div></div>
+    <div class="col-lg-7"><div class="room-visual detail-visual">{% include 'room/_image.html.twig' with {room: room, imageClass: 'room-photo'} %}<span class="visual-label">{{ room.type }}</span></div></div>
     <div class="col-lg-5">
         <span class="eyebrow">ROOM DETAILS</span><h1>{{ room.name }}</h1>
         <p class="lead-copy">{{ room.description ?: 'A flexible space ready for your next meeting, workshop, or focused work session.' }}</p>
-        <div class="detail-facts"><div><span class="fact-icon">⌂</span><span><b>Space type</b><br>{{ room.type }}</span></div><div><span class="fact-icon">♧</span><span><b>Capacity</b><br>Up to {{ room.capacity }} people</span></div></div>
+        <div class="detail-facts"><div><span class="fact-icon">&#9635;</span><span><b>Space type</b><br>{{ room.type }}</span></div><div><span class="fact-icon">&#9822;</span><span><b>Capacity</b><br>Up to {{ room.capacity }} people</span></div></div>
+        {% if room.equipment %}<p class="room-equipment mt-3"><strong>Available equipment:</strong> {{ room.equipment }}</p>{% endif %}
         <div class="d-flex flex-wrap gap-2 mt-4">
             {% if app.user %}<a class="btn btn-accent" href="{{ path('reservation_new', {id: room.id}) }}">Request this room</a>{% else %}<a class="btn btn-accent" href="{{ path('app_login') }}">Sign in to request</a>{% endif %}
             {% if is_granted('ROLE_EMPLOYEE') %}<a class="btn btn-outline-dark" href="{{ path('room_edit', {id: room.id}) }}">Edit details</a>{% endif %}
@@ -16,7 +17,7 @@
     </div>
 </div>
 <section class="section-block mt-5">
-    <div class="section-heading"><div><span class="eyebrow">UP NEXT</span><h2>Approved bookings</h2></div><a href="{{ path('app_calendar') }}" class="text-link">Open calendar →</a></div>
-    {% if upcoming is empty %}<div class="empty-inline">No approved bookings are coming up yet.</div>{% else %}<div class="booking-list">{% for booking in upcoming %}<div class="booking-row"><div class="booking-date"><b>{{ booking.reservationDate|date('d') }}</b><span>{{ booking.reservationDate|date('M') }}</span></div><div class="flex-grow-1"><b>{{ booking.reason }}</b><div class="muted">{{ booking.startTime|date('H:i') }} – {{ booking.endTime|date('H:i') }}</div></div><span class="status-pill status-approved">Booked</span></div>{% endfor %}</div>{% endif %}
+    <div class="section-heading"><div><span class="eyebrow">UP NEXT</span><h2>Approved bookings</h2></div><a href="{{ path('app_calendar') }}" class="text-link">Open calendar &rarr;</a></div>
+    {% if upcoming is empty %}<div class="empty-inline">No approved bookings are coming up yet.</div>{% else %}<div class="booking-list">{% for booking in upcoming %}<div class="booking-row"><div class="booking-date"><b>{{ booking.reservationDate|date('d') }}</b><span>{{ booking.reservationDate|date('M') }}</span></div><div class="flex-grow-1"><b>{{ booking.reason }}</b><div class="muted">{{ booking.startTime|date('H:i') }} &ndash; {{ booking.endTime|date('H:i') }}</div></div><span class="status-pill status-approved">Booked</span></div>{% endfor %}</div>{% endif %}
 </section>
 {% endblock %}

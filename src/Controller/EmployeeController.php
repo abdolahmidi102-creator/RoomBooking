@@ -49,8 +49,9 @@ final class EmployeeController extends AbstractController
             throw $exception;
         }
 
-        $notifier->decision($reservation);
+        $emailSent = $notifier->decision($reservation);
         $this->addFlash('success', 'Reservation decision saved.');
+        if (!$emailSent) $this->addFlash('warning', 'The decision was saved, but its email could not be sent. Check the MAILER_DSN setting.');
         return $this->redirectToRoute('employee_reservations');
     }
 }

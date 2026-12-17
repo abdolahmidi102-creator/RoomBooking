@@ -39,14 +39,24 @@ final class LoadDemoDataCommand extends Command
             $this->em->persist($user); $accounts[$email] = $user;
         }
         $roomSpecs = [
-            ['Cedar meeting room', 'Meeting room', 8, 'A bright space for focused team sessions.'],
-            ['North workshop', 'Workshop', 16, 'Flexible tables and plenty of room to collaborate.'],
-            ['Quiet studio', 'Study room', 4, 'A calm room for interviews and small project groups.'],
+            ['Cedar meeting room', 'Meeting Room', 8, 'A bright room for focused team sessions.', 'Video display, whiteboard, conference phone'],
+            ['North workshop', 'Workshop', 16, 'Flexible tables and plenty of room to collaborate.', 'Movable tables, whiteboards'],
+            ['Quiet studio', 'Study room', 4, 'A calm room for interviews and small project groups.', 'Quiet work desks'],
+            ['Garden Classroom', 'Classroom', 32, 'A teaching room with flexible seating and clear sightlines.', 'Projector, projection screen, whiteboard, lectern'],
+            ['Forum Conference Hall', 'Conference Room', 120, 'A large conference room for lectures and events.', 'Stage, projector, microphones, video conferencing'],
+            ['Boardroom North', 'Conference Room', 12, 'A compact boardroom for small formal meetings.', 'Conference display, video conferencing, whiteboard'],
+            ['Computer Lab A', 'Computer Lab', 20, 'A practical lab for small software classes.', '20 computers, instructor station, projector'],
+            ['Computer Lab B', 'Computer Lab', 30, 'A larger lab for hands-on group training.', '30 computers, instructor station, projector'],
+            ['Open Coworking', 'Coworking Space', 24, 'Shared desks with room for quiet individual work.', '24 desks, Wi-Fi, power outlets, printer'],
+            ['Console Gaming Lounge', 'Gaming Room', 6, 'A relaxed console room for small groups.', 'Consoles, large screens, controllers'],
+            ['PC Gaming Room', 'Gaming Room', 10, 'A gaming space for competitive group sessions.', 'Gaming PCs, consoles, monitors, headsets'],
+            ['Private Gym Studio', 'Private Gym', 4, 'A private fitness space for individual and small-group training.', 'Treadmill, weights, exercise mats'],
+            ['Private Gym Suite', 'Private Gym', 8, 'A larger private gym for small group workouts.', 'Weight racks, bikes, mats, mirrors'],
         ];
         $rooms = [];
-        foreach ($roomSpecs as [$name, $type, $capacity, $description]) {
+        foreach ($roomSpecs as [$name, $type, $capacity, $description, $equipment]) {
             $room = $this->em->getRepository(Room::class)->findOneBy(['name' => $name]) ?? new Room();
-            $room->setName($name)->setType($type)->setCapacity($capacity)->setDescription($description);
+            $room->setName($name)->setType($type)->setCapacity($capacity)->setDescription($description)->setEquipment($equipment);
             $this->em->persist($room); $rooms[$name] = $room;
         }
         $this->em->flush();

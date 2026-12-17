@@ -7,6 +7,7 @@ use App\Entity\Room;
 use App\Entity\User;
 use App\Repository\ReservationRepository;
 use App\Repository\RoomRepository;
+use App\Service\ReservationNotifier;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,7 +18,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 final class ReservationController extends AbstractController
 {
     #[Route('/rooms/{id}/reserve', name: 'reservation_new', requirements: ['id' => '\\d+'], methods: ['GET', 'POST'])]
-    public function new(int $id, Request $request, RoomRepository $rooms, ReservationRepository $reservations, EntityManagerInterface $em, ValidatorInterface $validator): Response
+    public function new(int $id, Request $request, RoomRepository $rooms, ReservationRepository $reservations, EntityManagerInterface $em, ValidatorInterface $validator, ReservationNotifier $notifier): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
         /** @var User $user */ $user = $this->getUser();
@@ -36,6 +37,7 @@ final class ReservationController extends AbstractController
             if (!$errors) {
                 $em->persist($reservation); $em->flush();
                 $this->addFlash('success', 'Your request was submitted and is waiting for review.');
+                if (!$notifier->requestCreated($reservation)) $this->addFlash('warning', 'The request was saved, but its confirmation email could not be sent. Check the MAILER_DSN setting.');
                 return $this->redirectToRoute('reservation_mine');
             }
         }
