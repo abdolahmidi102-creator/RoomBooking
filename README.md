@@ -1,6 +1,6 @@
 # RoomBooking
 
-RoomBooking is a Symfony 7.4 application for browsing shared spaces, requesting room bookings, reviewing requests, and monitoring activity. The interface is responsive and uses Bootstrap 5 with a custom visual theme.
+RoomBooking is a Symfony 7.4 application for browsing shared spaces, requesting room bookings, reviewing requests, and monitoring activity. The interface is responsive and uses locally served Bootstrap 5 assets with a custom visual theme.
 
 ## What it includes
 

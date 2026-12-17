@@ -1,10 +1,10 @@
 {% set imageSources = {
-    'classroom': 'https://images.unsplash.com/photo-1705095238223-59cb8e38e2db?auto=format&fit=crop&w=900&q=75',
-    'conference room': 'https://images.unsplash.com/photo-1760611656160-7c7bf7e6da9f?auto=format&fit=crop&w=900&q=75',
-    'computer lab': 'https://images.unsplash.com/photo-1719159381981-1327b22aff9b?auto=format&fit=crop&w=900&q=75',
-    'meeting room': 'https://images.unsplash.com/photo-1782406747415-c3906f0380fa?auto=format&fit=crop&w=900&q=75',
-    'coworking space': 'https://images.unsplash.com/photo-1772723822651-d2161754d61b?auto=format&fit=crop&w=900&q=75',
-    'gaming room': 'https://images.unsplash.com/photo-1792635926439-4f19b4d311e0?auto=format&fit=crop&w=900&q=75',
-    'private gym': 'https://images.unsplash.com/photo-1570829460005-c840387bb1ca?auto=format&fit=crop&w=900&q=75'
+    'classroom': asset('images/rooms/classroom.jpg'),
+    'conference room': asset('images/rooms/conference-room.jpg'),
+    'computer lab': asset('images/rooms/computer-lab.jpg'),
+    'meeting room': asset('images/rooms/meeting-room.jpg'),
+    'coworking space': asset('images/rooms/coworking-space.jpg'),
+    'gaming room': asset('images/rooms/gaming-room.jpg'),
+    'private gym': asset('images/rooms/private-gym.jpg')
 } %}
 <img class="{{ imageClass|default('room-photo') }}" src="{{ imageSources[room.type|lower|trim]|default(asset('images/rooms/placeholder.svg')) }}" data-fallback="{{ asset('images/rooms/placeholder.svg') }}" alt="{{ room.name }} ({{ room.type }})" width="900" height="560" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.dataset.fallback">

@@ -1,6 +1,6 @@
 # Room catalogue image credits
 
-Images are loaded from Unsplash's image CDN, resized to 900 px wide and served at quality 75. The local `placeholder.svg` is used if an image request fails. Photos are from Unsplash and are covered by the [Unsplash License](https://unsplash.com/license).
+Optimized 900 px wide JPEG copies are stored locally for fast, reliable loading. The local `placeholder.svg` is used if an image file is unavailable. Photos are from Unsplash and are covered by the [Unsplash License](https://unsplash.com/license).
 
 - Classroom: Riztio Novianda, [photo](https://unsplash.com/photos/a-classroom-with-tables-chairs-and-a-projector-screen-lr8dxcbO95g)
 - Conference Room: David Kristianto, [photo](https://unsplash.com/photos/modern-conference-room-with-chairs-and-table-6jpbs2ykacU)

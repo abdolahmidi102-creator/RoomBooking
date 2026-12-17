@@ -13,5 +13,6 @@
 .room-equipment{margin:.6rem 0;color:#687571;font-size:.82rem;line-height:1.5}
 .btn,.form-control,.form-select,.calendar-event,.panel-card{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .btn:focus-visible,.form-control:focus-visible,.form-select:focus-visible,a:focus-visible{outline:3px solid rgba(88,126,91,.35);outline-offset:2px}
-@media(max-width:767px){.room-visual{height:195px}.detail-visual{height:290px}}
+@media(max-width:991px){.app-nav .container{position:relative}.app-nav .navbar-toggler{position:absolute;top:50%;right:12px;transform:translateY(-50%);display:inline-flex!important;align-items:center;justify-content:center;visibility:visible!important;opacity:1!important;z-index:5;border:1px solid rgba(255,255,255,.45);padding:.35rem .6rem}.app-nav .navbar-toggler-icon{width:1.25em;height:1.25em}}
+@media(max-width:767px){.hero-copy{display:block;flex:1 1 100%;width:calc(100vw - 100px)!important;max-width:calc(100vw - 100px)!important;min-width:0!important}.hero-copy h1{display:block;width:100%;max-width:100%;font-size:clamp(2rem,9vw,2.45rem);white-space:normal;overflow-wrap:anywhere}.hero-copy h1 em{display:block}.hero-note{display:none}.room-visual{height:195px}.detail-visual{height:290px}}
 @media(prefers-reduced-motion:reduce){.room-photo,.room-card,.btn,.form-control,.form-select,.calendar-event,.panel-card{transition:none!important}.room-card:hover{transform:none}}
