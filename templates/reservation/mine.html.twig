@@ -1,0 +1,6 @@
+{% extends 'base.html.twig' %}
+{% block title %}My bookings{% endblock %}
+{% block body %}
+<section class="page-heading"><span class="eyebrow">YOUR SPACE, AT A GLANCE</span><h1>My bookings</h1><p>Follow each request from submission through the final decision.</p></section>
+{% if reservations is empty %}<div class="empty-state"><span class="empty-icon">◷</span><h3>Your bookings will appear here</h3><p>Find a room and send your first request when you’re ready.</p><a class="btn btn-accent" href="{{ path('app_rooms') }}">Explore rooms</a></div>{% else %}<div class="table-card table-responsive"><table class="table align-middle"><thead><tr><th>Room</th><th>Date & time</th><th>Purpose</th><th>Status</th><th>Decision by</th></tr></thead><tbody>{% for booking in reservations %}<tr><td><a class="table-primary-link" href="{{ path('room_show', {id: booking.room.id}) }}">{{ booking.room.name }}</a><small>{{ booking.room.type }}</small></td><td>{{ booking.reservationDate|date('D, d M Y') }}<small>{{ booking.startTime|date('H:i') }} – {{ booking.endTime|date('H:i') }}</small></td><td>{{ booking.reason }}</td><td><span class="status-pill status-{{ booking.status|lower }}">{{ booking.status|lower|capitalize }}</span></td><td>{{ booking.processedBy ? booking.processedBy.fullName : '—' }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}
