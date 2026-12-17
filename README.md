@@ -24,6 +24,7 @@ RoomBooking is a Symfony 7.4 application for browsing shared spaces, requesting 
 ## Local setup with XAMPP
 
 1. Create an empty database named `roombooking` in phpMyAdmin, or update `DATABASE_URL` in `.env.local` with your database host and credentials. The committed `.env` default expects the XAMPP MariaDB service on `127.0.0.1:3306` and an empty `root` password.
+   For a local SQLite run, set `DATABASE_URL="sqlite:///%kernel.project_dir%/var/roombooking.sqlite"` in `.env.local`; the same migration supports SQLite.
 2. Install PHP dependencies from the repository root:
 
    ```sh

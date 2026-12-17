@@ -22,7 +22,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 final class AdminController extends AbstractController
 {
     #[Route('', name: 'admin_dashboard', methods: ['GET'])]
-    public function dashboard(EntityManagerInterface $em): Response
+    public function dashboard(EntityManagerInterface $em, ReservationRepository $reservations): Response
     {
         $repo = $em->getRepository(Reservation::class);
         $counts = [];
@@ -30,7 +30,8 @@ final class AdminController extends AbstractController
         $totalRooms = $em->getRepository(Room::class)->count([]);
         $monthStart = new \DateTimeImmutable('first day of this month');
         $nextMonth = $monthStart->modify('first day of next month');
-        $durationSeconds = (float) $em->getConnection()->fetchOne('SELECT COALESCE(SUM(TIME_TO_SEC(end_time) - TIME_TO_SEC(start_time)), 0) FROM reservation WHERE status = ? AND reservation_date >= ? AND reservation_date < ?', [Reservation::APPROVED, $monthStart->format('Y-m-d'), $nextMonth->format('Y-m-d')]);
+        $durationSeconds = 0;
+        foreach ($reservations->findApprovedBetween($monthStart, $nextMonth) as $booking) $durationSeconds += $booking->getEndTime()->getTimestamp() - $booking->getStartTime()->getTimestamp();
         $monthlyCapacitySeconds = max(1, $totalRooms * (int) $monthStart->format('t') * 12 * 3600);
         $processedBy = $em->createQuery('SELECT u.firstName, u.lastName, COUNT(r.id) AS decisions FROM App\\Entity\\Reservation r JOIN r.processedBy u WHERE r.status != :pending GROUP BY u.id, u.firstName, u.lastName ORDER BY decisions DESC')->setParameter('pending', Reservation::PENDING)->getResult();
         $popularRooms = $em->createQuery('SELECT room.name, COUNT(r.id) AS bookings FROM App\\Entity\\Reservation r JOIN r.room room WHERE r.status = :approved GROUP BY room.id, room.name ORDER BY bookings DESC')->setParameter('approved', Reservation::APPROVED)->setMaxResults(5)->getResult();

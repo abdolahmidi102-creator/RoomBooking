@@ -38,4 +38,11 @@ class ReservationRepository extends ServiceEntityRepository
             ->setParameter('room', $room)->setParameter('status', Reservation::APPROVED)->setParameter('today', $today->setTime(0, 0))
             ->orderBy('r.reservationDate', 'ASC')->addOrderBy('r.startTime', 'ASC')->getQuery()->getResult();
     }
+
+    public function findApprovedBetween(\DateTimeImmutable $from, \DateTimeImmutable $to): array
+    {
+        return $this->createQueryBuilder('r')->andWhere('r.status = :status')->andWhere('r.reservationDate >= :from')->andWhere('r.reservationDate < :to')
+            ->setParameter('status', Reservation::APPROVED)->setParameter('from', $from->setTime(0, 0))->setParameter('to', $to->setTime(0, 0))
+            ->getQuery()->getResult();
+    }
 }
